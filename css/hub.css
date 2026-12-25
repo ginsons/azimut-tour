@@ -47,7 +47,7 @@ body {
 }
 
 .hub-hero h1 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: clamp(32px, 4.8vw, 54px);
   line-height: 1.1;
   margin: 0 auto 18px;
@@ -172,7 +172,7 @@ body {
 }
 
 .v-mock-title { font-size: 26px; line-height: 1.1; margin-bottom: 4px; }
-.v-font-1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+.v-font-1 { font-family: 'Lora', Georgia, serif; font-weight: 600; }
 .v-font-2 { font-family: 'Outfit', sans-serif; font-weight: 700; }
 .v-font-3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #e8c688; }
 .v-mock-sub { font-size: 13px; opacity: 0.8; }

@@ -192,11 +192,15 @@
     document.body.prepend(bar);
 
     function syncDemoOffset() {
-      const h = bar.style.display === 'none' ? 0 : bar.offsetHeight;
+      const h = bar.style.display === 'none' ? 0 : Math.ceil(bar.getBoundingClientRect().height);
       document.documentElement.style.setProperty('--demo-offset', h + 'px');
     }
     syncDemoOffset();
+    requestAnimationFrame(syncDemoOffset);
     window.addEventListener('resize', syncDemoOffset);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncDemoOffset).observe(bar);
+    }
 
     const reopenBtn = document.createElement('button');
     reopenBtn.id = 'demo-reopen-btn';

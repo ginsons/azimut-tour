@@ -47,7 +47,7 @@ a { color: inherit; }
 .brand-logo { display: inline-flex; align-items: center; gap: 10px; }
 .brand-mark { width: 40px; height: 40px; flex-shrink: 0; }
 .brand-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-wordmark strong { font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-wordmark strong { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .brand-wordmark small { font-size: 9.5px; letter-spacing: 0.14em; font-weight: 600; margin-top: 2px; }
 
 /* Header */
@@ -248,7 +248,7 @@ a { color: inherit; }
 }
 
 .hero h1 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: clamp(36px, 5.2vw, 62px);
   line-height: 1.08;
   font-weight: 600;
@@ -334,7 +334,7 @@ a { color: inherit; }
 }
 
 .trust-item strong {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 21px;
   color: var(--teal);
   line-height: 1.2;
@@ -367,7 +367,7 @@ a { color: inherit; }
 .section-head h2,
 .about-copy h2,
 .contacts-info h2 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: clamp(28px, 3.6vw, 42px);
   line-height: 1.15;
   margin: 0 0 14px;
@@ -455,16 +455,16 @@ a { color: inherit; }
 
 .dest-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 2px;
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--coral);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
+.dest-loc { font-weight: 700; color: var(--coral); }
+.dest-dur { font-weight: 500; color: var(--muted); }
 
 .dest-body h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 22px;
   margin: 0 0 8px;
   color: var(--ink);
@@ -619,7 +619,7 @@ a { color: inherit; }
 }
 
 .about-card h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 26px;
   margin: 0 0 6px;
 }
@@ -760,7 +760,7 @@ a { color: inherit; }
 }
 
 .form-card h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 25px;
   margin: 0 0 22px;
   color: var(--teal-deep);

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1491119683413-71b291d4c957?auto=format&fit=crop&w=1800&q=85">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/demo-bar.css">
   <link rel="stylesheet" href="css/variant-1.css">
 </head>
@@ -134,9 +134,8 @@
                     </div>
                     <div class="dest-body">
                       <div class="dest-meta">
-                        <span>${escapeHtml(item.location)}</span>
-                        <span>•</span>
-                        <span>${escapeHtml(item.duration)}</span>
+                        <span class="dest-loc">${escapeHtml(item.location)}</span>
+                        <span class="dest-dur">${escapeHtml(item.duration)}</span>
                       </div>
                       <h3>${escapeHtml(item.title)}</h3>
                       <p>${escapeHtml(item.description)}</p>
