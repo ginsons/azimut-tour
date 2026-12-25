@@ -1,0 +1,179 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Lokālai testēšanai bez Netlify Identity: atkomentējiet local_backend: true
+# local_backend: true
+
+media_folder: "assets/images"
+public_folder: "assets/images"
+
+locale: "en"
+site_url: "https://azimuttour.lv"
+display_url: "https://azimuttour.lv"
+
+collections:
+  - name: "site"
+    label: "Azimut Tour saturs"
+    files:
+      - label: "Galvenais saturs (LV / RU / Kontakti / Piedāvājumi)"
+        name: "content"
+        file: "data/site-content.json"
+        fields:
+          - label: "Uzņēmuma iestatījumi un kontakti"
+            name: "settings"
+            widget: "object"
+            fields:
+              - { label: "Rādīt Demo pārslēdzēju", name: "showDemoBar", widget: "boolean", default: false }
+              - { label: "Noklusējuma valoda (lv / ru)", name: "defaultLang", widget: "select", options: ["lv", "ru"], default: "lv" }
+              - { label: "Zīmola nosaukums", name: "companyName", widget: "string" }
+              - { label: "Juridiskais nosaukums", name: "legalName", widget: "string" }
+              - { label: "Reģistrācijas Nr.", name: "regNumber", widget: "string" }
+              - { label: "PTAC Licence", name: "licenseNumber", widget: "string" }
+              - { label: "Konta numurs (IBAN)", name: "iban", widget: "string" }
+              - { label: "Banka", name: "bankName", widget: "string" }
+              - { label: "Galvenais tālrunis", name: "phonePrimary", widget: "string" }
+              - { label: "Otrais tālrunis", name: "phoneSecondary", widget: "string", required: false }
+              - { label: "WhatsApp numurs (tikai cipari, piem. 37122301122)", name: "whatsappNumber", widget: "string" }
+              - { label: "E-pasts", name: "email", widget: "string" }
+              - { label: "Facebook saite", name: "facebookUrl", widget: "string", required: false }
+              - { label: "Instagram saite", name: "instagramUrl", widget: "string", required: false }
+              - { label: "Google Maps Embed URL", name: "mapEmbedUrl", widget: "string" }
+              - { label: "Google Maps tiešā saite", name: "mapDirectUrl", widget: "string" }
+              - { label: "Galvenais fona attēls (Hero)", name: "heroImage", widget: "image" }
+
+          - label: "Sadarbības partneri (Tūroperatori)"
+            name: "partners"
+            widget: "list"
+            fields:
+              - { label: "Nosaukums", name: "name", widget: "string" }
+              - { label: "Kategorija", name: "category", widget: "string" }
+
+          - label: "Saturs latviešu valodā (LV)"
+            name: "lv"
+            widget: "object"
+            fields:
+              - label: "SEO Meta"
+                name: "meta"
+                widget: "object"
+                fields:
+                  - { label: "Lapas virsraksts", name: "title", widget: "string" }
+                  - { label: "Apraksts (Google)", name: "description", widget: "text" }
+              - label: "Galvenais baneris (Hero)"
+                name: "hero"
+                widget: "object"
+                fields:
+                  - { label: "Virsrinda (Licence)", name: "eyebrow", widget: "string" }
+                  - { label: "Galvenais virsraksts", name: "title", widget: "string" }
+                  - { label: "Apakšvirsraksts", name: "subtitle", widget: "text" }
+                  - { label: "Galvenā poga", name: "primaryCta", widget: "string" }
+                  - { label: "Otrā poga", name: "secondaryCta", widget: "string" }
+              - label: "Galamērķi un piedāvājumi"
+                name: "destinationsSection"
+                widget: "object"
+                fields:
+                  - { label: "Sadaļas virsraksts", name: "title", widget: "string" }
+                  - { label: "Apraksts", name: "subtitle", widget: "text" }
+                  - label: "Galamērķu saraksts"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "ID", name: "id", widget: "string" }
+                      - { label: "Nosaukums", name: "title", widget: "string" }
+                      - { label: "Vieta / pilsētas", name: "location", widget: "string" }
+                      - { label: "Birka (piem. Tiešais čarteris)", name: "tag", widget: "string" }
+                      - { label: "Cena (piem. no €490)", name: "price", widget: "string" }
+                      - { label: "Ilgums / ēdināšana", name: "duration", widget: "string" }
+                      - { label: "Apraksts", name: "description", widget: "text" }
+                      - { label: "Attēls", name: "image", widget: "image" }
+              - label: "Pakalpojumi"
+                name: "servicesSection"
+                widget: "object"
+                fields:
+                  - { label: "Sadaļas virsraksts", name: "title", widget: "string" }
+                  - { label: "Apraksts", name: "subtitle", widget: "text" }
+                  - label: "Pakalpojumu saraksts"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "ID", name: "id", widget: "string" }
+                      - { label: "Ikona", name: "icon", widget: "select", options: ["sun", "compass", "plane", "spa", "hotel", "shield", "passport"] }
+                      - { label: "Nosaukums", name: "title", widget: "string" }
+                      - { label: "Apraksts", name: "description", widget: "text" }
+                      - { label: "Birka", name: "badge", widget: "string", required: false }
+              - label: "Par mums"
+                name: "aboutSection"
+                widget: "object"
+                fields:
+                  - { label: "Virsraksts", name: "title", widget: "string" }
+                  - { label: "Apraksts", name: "description", widget: "text" }
+                  - { label: "Priekšrocības", name: "highlights", widget: "list" }
+              - label: "Kontakti (LV)"
+                name: "contactSection"
+                widget: "object"
+                fields:
+                  - { label: "Virsraksts", name: "title", widget: "string" }
+                  - { label: "Apakšvirsraksts", name: "subtitle", widget: "text" }
+                  - { label: "Adrese", name: "address", widget: "string" }
+                  - { label: "Darba laiks", name: "hours", widget: "string" }
+
+          - label: "Saturs krievu valodā (RU)"
+            name: "ru"
+            widget: "object"
+            fields:
+              - label: "SEO Meta (RU)"
+                name: "meta"
+                widget: "object"
+                fields:
+                  - { label: "Заголовок страницы", name: "title", widget: "string" }
+                  - { label: "Описание", name: "description", widget: "text" }
+              - label: "Главный баннер (Hero RU)"
+                name: "hero"
+                widget: "object"
+                fields:
+                  - { label: "Подпись (Лицензия)", name: "eyebrow", widget: "string" }
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+                  - { label: "Главная кнопка", name: "primaryCta", widget: "string" }
+                  - { label: "Вторая кнопка", name: "secondaryCta", widget: "string" }
+              - label: "Направления (RU)"
+                name: "destinationsSection"
+                widget: "object"
+                fields:
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Описание", name: "subtitle", widget: "text" }
+                  - label: "Список направлений"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "ID", name: "id", widget: "string" }
+                      - { label: "Название", name: "title", widget: "string" }
+                      - { label: "Локация", name: "location", widget: "string" }
+                      - { label: "Метка", name: "tag", widget: "string" }
+                      - { label: "Цена", name: "price", widget: "string" }
+                      - { label: "Длительность", name: "duration", widget: "string" }
+                      - { label: "Описание", name: "description", widget: "text" }
+                      - { label: "Фото", name: "image", widget: "image" }
+              - label: "Услуги (RU)"
+                name: "servicesSection"
+                widget: "object"
+                fields:
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Описание", name: "subtitle", widget: "text" }
+                  - label: "Список услуг"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "ID", name: "id", widget: "string" }
+                      - { label: "Иконка", name: "icon", widget: "select", options: ["sun", "compass", "plane", "spa", "hotel", "shield", "passport"] }
+                      - { label: "Название", name: "title", widget: "string" }
+                      - { label: "Описание", name: "description", widget: "text" }
+                      - { label: "Метка", name: "badge", widget: "string", required: false }
+              - label: "Контакты (RU)"
+                name: "contactSection"
+                widget: "object"
+                fields:
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+                  - { label: "Адрес", name: "address", widget: "string" }
+                  - { label: "Время работы", name: "hours", widget: "string" }

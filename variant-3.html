@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azimut Tour — Boutique ceļojumu aģentūra Rīgā</title>
+  <meta name="description" content="Patiesas rūpes par Jūsu atpūtu! Čarterreisi, individuālie ceļojumi, sanatorijas, aviobiļetes, viesnīcas, BALTA apdrošināšana un vīzas. PTAC licence T-2019-140.">
+  <meta property="og:title" content="Azimut Tour — Licencēta tūrisma aģentūra Rīgā">
+  <meta property="og:description" content="Patiesas rūpes par Jūsu atpūtu! Individuālie un čarterreisu ceļojumi, Eiropas sanatorijas, biļetes un BALTA apdrošināšana.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1491119683413-71b291d4c957?auto=format&fit=crop&w=1800&q=85">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/demo-bar.css">
+  <link rel="stylesheet" href="css/variant-3.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <form name="azimut-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name">
+    <input type="text" name="phone">
+    <input type="email" name="email">
+    <input type="text" name="service">
+    <textarea name="message"></textarea>
+  </form>
+
+  <script src="js/default-content.js"></script>
+  <script src="js/site-engine.js"></script>
+  <script>
+    window.AzimutEngine.initVariant('variant-3', function (ctx) {
+      const { t, s, partners, ICONS, escapeHtml, cleanTel, logoHtml } = ctx;
+      const app = document.getElementById('app');
+
+      app.innerHTML = `
+        <header class="l-header">
+          <div class="l-container l-header-inner">
+            <a href="#top" class="logo-link">${logoHtml}</a>
+            <nav class="l-nav" aria-label="Galvenā izvēlne">
+              <a href="#destinations">${escapeHtml(t.nav.destinations)}</a>
+              <a href="#services">${escapeHtml(t.nav.services)}</a>
+              <a href="#about">${escapeHtml(t.nav.about)}</a>
+              <a href="#partners">${escapeHtml(t.nav.partners)}</a>
+              <a href="#contacts">${escapeHtml(t.nav.contacts)}</a>
+            </nav>
+            <div class="l-header-right">
+              <div class="l-lang">
+                <button type="button" data-set-lang="lv">LV</button>
+                <span>/</span>
+                <button type="button" data-set-lang="ru">RU</button>
+              </div>
+              <a href="#contacts" class="l-btn l-btn-gold l-hide-sm">${escapeHtml(t.nav.cta)}</a>
+              <button type="button" class="l-burger" data-menu-toggle aria-expanded="false" aria-label="Izvēlne">
+                <span></span><span></span>
+              </button>
+            </div>
+          </div>
+          <div class="l-mobile-nav" data-mobile-nav>
+            <a href="#destinations">${escapeHtml(t.nav.destinations)}</a>
+            <a href="#services">${escapeHtml(t.nav.services)}</a>
+            <a href="#about">${escapeHtml(t.nav.about)}</a>
+            <a href="#partners">${escapeHtml(t.nav.partners)}</a>
+            <a href="#contacts">${escapeHtml(t.nav.contacts)}</a>
+            <div class="l-mobile-foot">
+              <a href="tel:${cleanTel(s.phonePrimary)}">${escapeHtml(s.phonePrimary)}</a>
+              <div class="l-lang">
+                <button type="button" data-set-lang="lv">LV</button>
+                <span>/</span>
+                <button type="button" data-set-lang="ru">RU</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="top">
+          <section class="l-hero" style="--hero-bg: url('${escapeHtml(s.heroImage)}')">
+            <div class="l-hero-scrim"></div>
+            <div class="l-container l-hero-inner">
+              <span class="l-eyebrow-pill">${escapeHtml(t.hero.eyebrow)}</span>
+              <h1>${escapeHtml(t.hero.title)}</h1>
+              <p class="l-hero-sub">${escapeHtml(t.hero.subtitle)}</p>
+              <div class="l-hero-actions">
+                <a href="#contacts" class="l-btn l-btn-gold l-btn-lg">${escapeHtml(t.hero.primaryCta)}</a>
+                <a href="#destinations" class="l-btn l-btn-ghost l-btn-lg">${escapeHtml(t.hero.secondaryCta)}</a>
+              </div>
+
+              <div class="l-metrics">
+                ${t.trust.map((item) => `
+                  <div class="l-metric">
+                    <strong>${escapeHtml(item.value)}</strong>
+                    <span>${escapeHtml(item.label)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="destinations" class="l-section">
+            <div class="l-container">
+              <div class="l-head">
+                <span class="l-label">${escapeHtml(t.destinationsSection.eyebrow)}</span>
+                <h2>${escapeHtml(t.destinationsSection.title)}</h2>
+                <p>${escapeHtml(t.destinationsSection.subtitle)}</p>
+              </div>
+              <div class="l-dest-grid">
+                ${t.destinationsSection.items.map((item) => `
+                  <article class="l-dest-card">
+                    <div class="l-dest-photo">
+                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+                      <div class="l-dest-vignette"></div>
+                      <span class="l-dest-tag">${escapeHtml(item.tag)}</span>
+                      <div class="l-dest-overlay-text">
+                        <span class="l-dest-loc">${escapeHtml(item.location)}</span>
+                        <h3>${escapeHtml(item.title)}</h3>
+                        <div class="l-dest-price-row">
+                          <span>${escapeHtml(item.duration)}</span>
+                          ${item.price ? `<strong>${escapeHtml(item.price)}</strong>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="l-dest-bottom">
+                      <p>${escapeHtml(item.description)}</p>
+                      <button type="button" class="l-gold-link" data-inquire="${escapeHtml(item.title + ' (' + item.location + ')')}">
+                        ${escapeHtml(t.destinationsSection.buttonLabel)} <span class="ic">${ICONS.arrowRight}</span>
+                      </button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="services" class="l-section l-section-elevated">
+            <div class="l-container">
+              <div class="l-head l-head-row">
+                <div>
+                  <span class="l-label">${escapeHtml(t.servicesSection.eyebrow)}</span>
+                  <h2>${escapeHtml(t.servicesSection.title)}</h2>
+                </div>
+                <p>${escapeHtml(t.servicesSection.subtitle)}</p>
+              </div>
+              <div class="l-service-list">
+                ${t.servicesSection.items.map((srv, idx) => `
+                  <div class="l-service-row">
+                    <span class="l-srv-num">${String(idx + 1).padStart(2, '0')}</span>
+                    <div class="l-srv-main">
+                      <div class="l-srv-title-line">
+                        <h3>${escapeHtml(srv.title)}</h3>
+                        ${srv.badge ? `<span class="l-srv-badge">${escapeHtml(srv.badge)}</span>` : ''}
+                      </div>
+                      <p>${escapeHtml(srv.description)}</p>
+                    </div>
+                    <button type="button" class="l-btn l-btn-ghost l-btn-sm" data-inquire="${escapeHtml(srv.title)}">
+                      ${escapeHtml(t.servicesSection.ctaLabel)}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="about" class="l-section">
+            <div class="l-container l-about-box">
+              <div class="l-quote-col">
+                <span class="l-label">${escapeHtml(t.aboutSection.eyebrow)}</span>
+                <h2>${escapeHtml(t.aboutSection.title)}</h2>
+                <p class="l-about-text">${escapeHtml(t.aboutSection.description)}</p>
+                <div class="l-signature">${escapeHtml(t.footer.tagline)} — <em>${escapeHtml(s.companyName)}</em></div>
+              </div>
+              <div class="l-points-col">
+                ${t.aboutSection.highlights.map((h) => `
+                  <div class="l-point">
+                    <span class="l-diamond">◆</span>
+                    <span>${escapeHtml(h)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="partners" class="l-section l-section-elevated l-partners-wrap">
+            <div class="l-container">
+              <div class="l-head l-center">
+                <span class="l-label">${escapeHtml(t.partnersSection.eyebrow)}</span>
+                <h2>${escapeHtml(t.partnersSection.title)}</h2>
+              </div>
+              <div class="l-partners-grid">
+                ${partners.map((p) => `
+                  <div class="l-partner">
+                    <strong>${escapeHtml(p.name)}</strong>
+                    <span>${escapeHtml(p.category)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="contacts" class="l-section">
+            <div class="l-container l-contact-layout">
+              <div class="l-contact-details">
+                <span class="l-label">${escapeHtml(t.contactSection.eyebrow)}</span>
+                <h2>${escapeHtml(t.contactSection.title)}</h2>
+                <p class="l-contact-lead">${escapeHtml(t.contactSection.subtitle)}</p>
+
+                <div class="l-contact-list">
+                  <div class="l-citem">
+                    <small>${escapeHtml(t.contactSection.phonesLabel)}</small>
+                    <div class="l-cphones">
+                      <a href="tel:${cleanTel(s.phonePrimary)}">${escapeHtml(s.phonePrimary)}</a>
+                      ${s.phoneSecondary ? `<a href="tel:${cleanTel(s.phoneSecondary)}">${escapeHtml(s.phoneSecondary)}</a>` : ''}
+                    </div>
+                  </div>
+                  <div class="l-citem">
+                    <small>${escapeHtml(t.contactSection.emailLabel)}</small>
+                    <a href="mailto:${escapeHtml(s.email)}">${escapeHtml(s.email)}</a>
+                  </div>
+                  <div class="l-citem">
+                    <small>${escapeHtml(t.contactSection.addressLabel)}</small>
+                    <p>${escapeHtml(t.contactSection.address)}</p>
+                    <a class="l-gold-inline" href="${escapeHtml(s.mapDirectUrl)}" target="_blank" rel="noopener">${escapeHtml(t.contactSection.mapCta)} ↗</a>
+                  </div>
+                  <div class="l-citem">
+                    <small>${escapeHtml(t.contactSection.hoursLabel)}</small>
+                    <p>${escapeHtml(t.contactSection.hours)}</p>
+                  </div>
+                </div>
+
+                <div class="l-cta-strip">
+                  ${s.whatsappNumber ? `
+                    <a href="https://wa.me/${cleanTel(s.whatsappNumber)}" target="_blank" rel="noopener" class="l-btn l-btn-gold">
+                      <span class="ic">${ICONS.whatsapp}</span> ${escapeHtml(t.contactSection.whatsappCta)}
+                    </a>
+                  ` : ''}
+                  ${s.facebookUrl ? `
+                    <a href="${escapeHtml(s.facebookUrl)}" target="_blank" rel="noopener" class="l-btn l-btn-ghost">
+                      Facebook
+                    </a>
+                  ` : ''}
+                </div>
+
+                <div class="l-legal">
+                  ${escapeHtml(s.legalName)} • Reģ. Nr. ${escapeHtml(s.regNumber)} • PTAC Licence ${escapeHtml(s.licenseNumber)}<br>
+                  ${escapeHtml(s.bankName)}: <code>${escapeHtml(s.iban)}</code>
+                </div>
+
+                <div class="l-map">
+                  <iframe title="Azimut Tour Rīga" src="${escapeHtml(s.mapEmbedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+
+              <div class="l-form-card">
+                <h3>${escapeHtml(t.contactSection.form.title)}</h3>
+                <form id="azimut-inquiry-form" name="azimut-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                  <input type="hidden" name="form-name" value="azimut-inquiry">
+                  <p hidden><label>Bot: <input name="bot-field"></label></p>
+
+                  <div class="l-field">
+                    <label for="inquiry-name">${escapeHtml(t.contactSection.form.nameLabel)}</label>
+                    <input id="inquiry-name" name="name" type="text" required placeholder="${escapeHtml(t.contactSection.form.namePlaceholder)}">
+                  </div>
+                  <div class="l-row2">
+                    <div class="l-field">
+                      <label for="inquiry-phone">${escapeHtml(t.contactSection.form.phoneLabel)}</label>
+                      <input id="inquiry-phone" name="phone" type="tel" placeholder="${escapeHtml(t.contactSection.form.phonePlaceholder)}">
+                    </div>
+                    <div class="l-field">
+                      <label for="inquiry-email">${escapeHtml(t.contactSection.form.emailLabel)}</label>
+                      <input id="inquiry-email" name="email" type="email" required placeholder="${escapeHtml(t.contactSection.form.emailPlaceholder)}">
+                    </div>
+                  </div>
+                  <div class="l-field">
+                    <label for="inquiry-service">${escapeHtml(t.contactSection.form.serviceLabel)}</label>
+                    <input id="inquiry-service" name="service" type="text" placeholder="${escapeHtml(t.hero.quickSearch.destinationPlaceholder)}">
+                  </div>
+                  <div class="l-field">
+                    <label for="inquiry-message">${escapeHtml(t.contactSection.form.messageLabel)}</label>
+                    <textarea id="inquiry-message" name="message" rows="4" required placeholder="${escapeHtml(t.contactSection.form.messagePlaceholder)}"></textarea>
+                  </div>
+                  <label class="l-check">
+                    <input type="checkbox" required>
+                    <span>${escapeHtml(t.contactSection.form.consent)}</span>
+                  </label>
+                  <button type="submit" class="l-btn l-btn-gold l-btn-full">${escapeHtml(t.contactSection.form.submit)}</button>
+                  <div class="form-feedback" hidden></div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="l-footer">
+          <div class="l-container l-footer-inner">
+            ${logoHtml}
+            <p>© ${new Date().getFullYear()} ${escapeHtml(s.legalName)} • PTAC ${escapeHtml(s.licenseNumber)} • ${escapeHtml(t.footer.rights)}</p>
+            <a href="admin.html" class="l-admin-link">${escapeHtml(t.footer.adminLink)}</a>
+          </div>
+        </footer>
+      `;
+    });
+  </script>
+</body>
+</html>

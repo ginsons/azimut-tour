@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Azimut Tour — Klienta Admin Panelis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/demo-bar.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-dot"></div>
+        <div>
+          <h1>Azimut Tour CMS</h1>
+          <p>Klienta satura vadības panelis</p>
+        </div>
+      </div>
+
+      <div class="admin-lang-box">
+        <span class="admin-label-xs">Rediģējamā valoda</span>
+        <div class="admin-lang-tabs" role="tablist">
+          <button type="button" class="lang-tab active" data-edit-lang="lv">Latviešu (LV)</button>
+          <button type="button" class="lang-tab" data-edit-lang="ru">Krievu (RU)</button>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sadaļas">
+        <button type="button" class="admin-nav-btn active" data-tab="contacts">1. Kontakti un rekvizīti</button>
+        <button type="button" class="admin-nav-btn" data-tab="hero">2. Galvenais baneris (Hero)</button>
+        <button type="button" class="admin-nav-btn" data-tab="destinations">3. Galamērķi un cenas</button>
+        <button type="button" class="admin-nav-btn" data-tab="services">4. Pakalpojumi</button>
+        <button type="button" class="admin-nav-btn" data-tab="about">5. Par mums un partneri</button>
+        <button type="button" class="admin-nav-btn" data-tab="publish">6. Netlify un eksports</button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <p class="admin-tip">
+          <strong>Live Demo režīms:</strong> Visas izmaiņas, ko šeit saglabāsiet, uzreiz parādīsies visos 3 mājaslapas variantos!
+        </p>
+        <div class="preview-links">
+          <a href="variant-1.html" target="_blank">Variants 1 ↗</a>
+          <a href="variant-2.html" target="_blank">Variants 2 ↗</a>
+          <a href="variant-3.html" target="_blank">Variants 3 ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="active-section-title">1. Kontakti un rekvizīti</h2>
+          <p id="active-section-subtitle">Mainiet tālruņus, e-pastu, adresi, darba laiku vai galveno attēlu bez programmēšanas.</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn-secondary" id="btn-reset">Atjaunot sākotnējo</button>
+          <button type="button" class="btn-secondary" id="btn-export">Lejupielādēt JSON</button>
+          <button type="button" class="btn-primary" id="btn-save">Saglabāt izmaiņas</button>
+        </div>
+      </header>
+
+      <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+      <div class="admin-content" id="admin-editor-root">
+        <!-- Populated dynamically by js/admin-app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="js/default-content.js"></script>
+  <script src="js/site-engine.js"></script>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>
